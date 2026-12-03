@@ -119,7 +119,7 @@ It makes the initial installation considerably easier without needing you to man
 >Trust me, You do NOT want to do it manually, but if you're Interested then click [here](https://wiki.archlinux.org/title/Installation_guide) for the docs and [here](https://www.youtube.com/watch?v=TS1ghG3c3xI) for the tutorial.
 >It'll help you understand a lot if you do it manually btw and tutorials make it significantly easier.
 
-**Starting** :  This part is universal and won't change.
+**Starting** : This part is universal and won't change even for manual installation.
 
 * Shutdown your laptop/pc.
 * Plug in your USB bootable.
