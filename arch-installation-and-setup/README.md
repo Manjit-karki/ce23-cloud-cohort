@@ -131,10 +131,14 @@ This part is universal and won't change.
 * Connect to wifi (necessary if you're on wireless connection)
 
     - enter into iwd an interactive prompt for network connection
-    ```iwctl```
+    ```
+    iwctl
+    ```
 
     - list the available device
-    ```device list```
+    ```
+    device list
+    ```
     it'll show somethng like eg:
 
 | Name             | Address          | Powered          | Adapter       | Mode      |
@@ -143,26 +147,168 @@ This part is universal and won't change.
 
  - connect with the device where SSID is your wifi name 
 
-    ```station name connect SSID```
-    eg: station wlan0 connect worldlinkwifi 
+```
+    station name connect SSID
+```
+eg: station wlan0 connect worldlinkwifi 
 
  - enter password
     exit iwctl 
-    ```exit``` 
+
+```
+    exit
+```
 
 * Ping a webserver to check if connected to wifi successfully
-  ```ping google.com```
+```
+    ping google.com
+```
 
 
 **Installation Walkthrough (archinstall)**
 
-After you are successfully connected to the internet/wifi.
+You can find the docs for archinstall process [here](https://computingforgeeks.com/install-arch-linux-archinstall/)
+* After successfully connecting to the internet,  
+```bash
+    archinstall
+```
+Wait until the download interface loads.
 
-```archinstall```
-  
+<img src='./assets/ArchInstall.png' />
 
+Here, most things are turned on by default so we'll only change a few things.
+
+* Navigate to `Disk configuration` menu, enter it to partition your disk (make sure you know which partition is the one we unallocated earlier).
+
+<img src='./assets/disk.png' />
+<img src='./assets/part.png' />
+
+select `best-effort` partition layout
+<img src='./assets/diskconf.png' />
+
+Find the 90GiB partition we created earlier from the list. (the Image below is just an example of how the menu will look like.)
+<img src='./assets/Disklist.png' />
+
+Select the `ext4` format (recommended) and select 'No' for separate partition for /home.
+
+>[!WARNING]
+>Make sure the disk you selected is REALLY the one unallocated partition you created. 
+>After you confirm and proceed with creating the partition then the partition will be wiped.
+
+* You can leave it as is, or select a boot loader that you're comfortable with.
+<img src='./assets/Boot.png' />
+
+* Similarly, set `Root passwor` and `User account` make sure to allow your user to be (sudo).
+* Now, For `Profile` i suggest you do a little bit of research on it, but i recommend you select KDE as your first, inside Desktop. 
+
+>[!INFO]
+>To help you choose a bit at first I'll briefly introduce you to the ones I recommend.
+>
+>Cinnamon - easiest transition from Windows. (I haven't used this so I don't really know about it.)
+>KDE Plasma - best for Windows feel with customization options. (Recommended for beginners)
+>Xfce - very lightweight and fast.
+>GNOME - Very easy to use, feels like a TABLET system in my opinion.
+>Hyprland - Beautiful animations and Very nice ricing community. (What I personally use)
+>i3 - neat and minimal, consider it if you want to seriously learn keyboard-based linux.
+
+<img src='./assets/Profile.png' />
+<img src='./assets/ProfileList.png' />
+<img src='./assets/Desktop.png' />
+
+You can leave the graphic driver and greeter options as default or you can choose based on what you need.
+
+* For Audio, I recommend going with `pipewire` as it supports everything.
+* For Network configuration, select `Use NetworkManager` (necessary for GNOME or KDE) or `Copy ISO network configuration in installation` (this will keep your network config from earlier.)
+* For Timezone, enter it and press `/` to quick search. Search for *Kathmandu* and press enter.
+* Navigate to Install and proceed until your install starts.
+* Wait for your install to finish.
+* After the install finishes, it'll ask if you want to chroot / post installation config or reboot or shutdown. 
+* Select reboot or shutdown, whichever feels more comfortable for you to remove the bootable USBbefore your device turns back on.
 
 ---
 
 ## Post Installation Setup 
 
+>[!NOTE]
+>You might have to reconnect to the wifi after you login into your system for the first time.
+>If you want to know what each package does, just search it up, no seriously. 
+>You'll learn. 
+
+For postinstallation setup, We'll install necessary packages for development and some fonts so you don't have to stare at weird boxes for languages that are not english.
+
+Update your system. It is a good practice to update your system every once in a while. You also have to clean up your system every once in a while to free up space and remove orphaned and residue packages 
+```bash
+sudo pacman -Syu
+```
+
+Install whichever browser you use
+```bash
+sudo pacman -S firefox chromium
+```
+
+```bash
+yay -S brave
+```
+
+Install development tools and fonts
+```bash
+sudo pacman -S --needed git nano vim neovim code base-devel jdk-openjdk python cmake make gcc fish noto-fonts noto-fonts-cjk noto-fonts-extra fzf wget curl openssh docker docker-compose npm nodejs python-pip ninja xdg-user-dirs xdg-utils
+```
+
+Install AUR (yay), It is necessary as it allows you to install packages not available on the official arch package repository.
+```bash
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+```
+
+Some useful applications.
+```bash
+sudo pacman -S --needed mousepad usbutils dosfstools less tree zip unzip p7zip lsof ntfs-3g udisks2 mpv ffmpeg imagemagick vlc uwsm ufw pacman-contrib pipewire-alsa pipewire-pulse wireplumber clamav flameshot
+```
+
+Starting services and such.
+```bash
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+sudo systemctl enable --now ufw
+sudo ufw enable
+xdg-user-dirs-update #creates folders such as Downloads, Pictures, Videos etc. if not already made 
+```
+
+Setup your Git
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+```
+
+Useful terminal commands
+```bash
+pwd       # Show current directory
+ls -la    # List all files, including hidden ones
+cd ..     # Move one directory back
+cd ~      # Go to your home directory
+mkdir     # Create a directory
+touch     # Create an empty file
+cp        # Copy files
+mv        # Move or rename files
+rm        # Remove files
+```
+
+Do this every once in a while to remove / clean your pacman cache
+```bash
+paccache -vrk2    #leaves newest 2 versions of a package and removes older ones
+paccache -ruk0    #clears all uninstalled packages
+```
+
+
+>[!NOTE]
+>I know that setting up your linux pc can be a long and time consuming process and I also know that you will suffer a lot of errors along the way. Yes, Even if you're following this guide. It's kinda unavoidable but I promise, as long as you follow the guide properly and do some research of your own you will go through it all without much trouble.
+> 
+>Just be Patient with yourself. Search what you don't understand. You'll get there eventually.
+>The initial setup is just a one time process and then you can manage as you go and it'll be just fine.
+
+---
+
+>*P.S.* Don't curse me during the process if I managed to sway you into installaing arch btw.
+>Peace!
